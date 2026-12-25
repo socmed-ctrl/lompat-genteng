@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#f2a65a">
+<link rel="icon" href="data:,">
+<title>Stik Lompat Genteng</title>
+<style>
+  * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
+  html, body { position: fixed; inset: 0; overflow: hidden; background: #f2a65a; touch-action: none; -webkit-user-select: none; user-select: none; font-family: -apple-system, "Helvetica Neue", Roboto, sans-serif; }
+  #stik { position: absolute; left: 50%; top: 50%; transform-origin: 50% 50%; display: block; touch-action: none; }
+  #stik text { font-weight: 700; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+  .t { fill: #9fa1ad; } .t.on { fill: #ffc85c; }
+  .kecil { fill: #c9cbd8; font-size: 15px; }
+  #pesan { position: absolute; inset: 0; display: none; place-content: center; text-align: center; padding: 28px; background: #151833; color: #fff; font-size: 21px; line-height: 1.45; gap: 18px; }
+  #pesan.buka { display: grid; }
+  #isian { position: absolute; inset: 0; display: none; place-content: center; gap: 14px; padding: 24px; background: #151833; color: #fff; font-size: 21px; }
+  #isian.buka { display: grid; } #isian label { font-weight: 700; }
+  #isian input { font: inherit; font-weight: 700; font-size: 24px; width: min(78vw, 420px); min-height: 58px; padding: 0 18px; border: 3px solid #fff; border-radius: 14px; color: #151833; background: #fff; -webkit-user-select: text; user-select: text; touch-action: auto; } #isian input:focus { outline: 0; border-color: #ffc85c; }
+  #isian button, #pesan button { font: inherit; font-weight: 700; color: #151833; background: #ffc85c; border: 0; border-radius: 14px; min-height: 56px; padding: 0 26px; justify-self: center; }
+</style>
+</head>
+<body>
+<svg id="stik" viewBox="0 0 1000 470" role="application" aria-label="Stik game">
+  <!-- Bodi mengikuti siluet stik klasik: dua gagang, lekuk tengah. -->
+  <path fill="#151833" d="M190 8 C290 -4 350 40 500 40 C650 40 710 -4 810 8 C930 22 965 130 985 262 C1004 390 985 468 905 468 C845 468 806 436 772 398 C742 448 696 466 648 466 C592 466 552 438 532 396 L468 396 C448 438 408 466 352 466 C304 466 258 448 228 398 C194 436 155 468 95 468 C15 468 -4 390 15 262 C35 130 70 22 190 8Z"/>
+  <g id="dpad">
+    <path class="t" id="dbase" d="M138 78 q0-20 20-20 h48 q20 0 20 20 v60 h60 q20 0 20 20 v48 q0 20-20 20 h-60 v60 q0 20-20 20 h-48 q-20 0-20-20 v-60 h-60 q-20 0-20-20 v-48 q0-20 20-20 h60z"/>
+    <path class="p" id="d0" d="M182 78 l20 26 h-40z"/><path class="p" id="d1" d="M286 182 l-26 20 v-40z"/><path class="p" id="d2" d="M182 286 l20-26 h-40z"/><path class="p" id="d3" d="M78 182 l26 20 v-40z"/>
+  </g>
+  <rect class="t" id="b16" x="408" y="92" width="76" height="36" rx="18"/><rect class="t" id="b32" x="516" y="92" width="76" height="36" rx="18"/>
+  <text class="kecil" x="446" y="148">ULANG</text><text class="kecil" x="554" y="148">JEDA</text>
+  <circle cx="352" cy="352" r="88" fill="#0c0e22"/><circle class="t" id="sl" cx="352" cy="352" r="56"/>
+  <circle cx="648" cy="352" r="88" fill="#0c0e22"/><circle class="t" id="sr" cx="648" cy="352" r="56"/>
+  <circle class="t" id="b8" cx="804" cy="82" r="50"/><circle class="t" id="b4" cx="708" cy="172" r="50"/><circle class="t" id="b2" cx="900" cy="172" r="50"/><circle class="t" id="b1" cx="804" cy="272" r="62"/>
+  <g fill="#151833" font-size="17"><text x="352" y="352" id="tsl">GERAK</text><text x="648" y="352" id="tsr">KAMERA</text><text x="804" y="82">ARAH</text><text x="708" y="172">TERJANG</text><text x="900" y="172">SELIP</text><text x="804" y="272" font-size="23">LONCAT</text></g>
+  <circle id="lampu" cx="500" cy="196" r="7" fill="#e5484d"/><text class="kecil" id="info" x="500" y="222">Menyambung…</text>
+</svg>
+<form id="isian"><label for="nama">Siapa namamu?</label><input id="nama" maxlength="14" autocomplete="off" autocapitalize="words" enterkeyhint="go" placeholder="Nama pemain"><button>Mulai main</button></form>
+<div id="pesan" role="alert"><p id="pesanTeks"></p><button id="pesanAksi">Sambungkan lagi</button></div>
+<style>.p { fill: #151833; opacity: .55; } .p.on { fill: #ffc85c; opacity: 1; }</style>
+<script src="./sambungan.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const svg = $('stik'), NS = 1000, NH = 470;
+const ruang = new URLSearchParams(location.search).get('r') || '';
+let putar = false, skala = 1;
+
+// HP tegak: stik diputar 90 derajat, jadi tetap mendatar walau rotasi layar terkunci.
+function tata() {
+  const W = innerWidth, H = innerHeight;
+  putar = H > W;
+  const [lw, lh] = putar ? [H, W] : [W, H];
+  skala = Math.min((lw - 12) / NS, (lh - 8) / NH);
+  svg.setAttribute('width', NS * skala); svg.setAttribute('height', NH * skala);
+  svg.style.transform = `translate(-50%,-50%)${putar ? ' rotate(90deg)' : ''}`;
+}
+addEventListener('resize', tata); tata();
+function titik(t) { // koordinat layar ke koordinat gambar stik
+  const dx = (t.clientX - innerWidth / 2) / skala, dy = (t.clientY - innerHeight / 2) / skala;
+  return putar ? [NS / 2 + dy, NH / 2 - dx] : [NS / 2 + dx, NH / 2 + dy];
+}
+
+const MUKA = [[1, 804, 272, 62], [2, 900, 172, 50], [4, 708, 172, 50], [8, 804, 82, 50]];
+const KECIL = [[16, 446, 110], [32, 554, 110]];
+const zona = new Map(); // id sentuhan -> zona tempat jari pertama turun
+function pilihZona([x, y]) {
+  for (const [b, cx, cy] of KECIL) if (Math.abs(x - cx) < 52 && Math.abs(y - cy) < 48) return 'k' + b;
+  if (Math.hypot(x - 352, y - 352) < 100) return 'sl';
+  if (Math.hypot(x - 648, y - 352) < 100 && Math.hypot(x - 804, y - 272) > 80) return 'sr';
+  if (x < 400 && y < 330) return 'dpad';
+  if (x > 620) return 'muka';
+  return '';
+}
+function tongkat(x, y, cx, cy) {
+  let dx = (x - cx) / 62, dy = (y - cy) / 62; const n = Math.hypot(dx, dy);
+  if (n < 0.14) return [0, 0];
+  if (n > 1) { dx /= n; dy /= n; }
+  return [dx, dy];
+}
+let kini = { x: 0, y: 0, cx: 0, cy: 0, b: 0 }, terkirim = '', kotor = false;
+function baca(e) {
+  e.preventDefault();
+  for (const t of e.changedTouches) if (e.type === 'touchstart') zona.set(t.identifier, pilihZona(titik(t)));
+  const s = { x: 0, y: 0, cx: 0, cy: 0, b: 0 }, hidup = new Set();
+  let d = -1;
+  for (const t of e.touches) {
+    hidup.add(t.identifier);
+    const z = zona.get(t.identifier), [x, y] = titik(t);
+    if (z === 'sl') [s.x, s.y] = tongkat(x, y, 352, 352);
+    else if (z === 'sr') [s.cx, s.cy] = tongkat(x, y, 648, 352);
+    else if (z === 'dpad' && Math.hypot(x - 182, y - 182) > 22) {
+      d = (Math.round(Math.atan2(x - 182, 182 - y) / (Math.PI / 4)) + 8) % 8; // delapan arah, jari boleh digeser
+      const a = d * Math.PI / 4; s.x = Math.sin(a); s.y = -Math.cos(a);
+    } else if (z === 'muka') {
+      // Tombol terdekat yang kena; jempol di antara dua tombol menekan keduanya.
+      let kena = 0, dekat = [0, 1e9];
+      for (const [b, cx, cy, r] of MUKA) { const j = Math.hypot(x - cx, y - cy) - r; if (j < 6) kena |= b; if (j < dekat[1]) dekat = [b, j]; }
+      s.b |= kena || (dekat[1] < 45 ? dekat[0] : 0);
+    } else if (z?.[0] === 'k') s.b |= +z.slice(1);
+  }
+  for (const id of zona.keys()) if (!hidup.has(id)) zona.delete(id);
+  const baru = s.b & ~kini.b;
+  if (baru) navigator.vibrate?.(baru & 1 ? 22 : 14);
+  const tekanBerubah = s.b !== kini.b;
+  kini = s; kotor = true;
+  // Tekan dan lepas tombol langsung dikirim; gerak tongkat cukup sekali per bingkai.
+  if (tekanBerubah) kirimKini();
+  for (let i = 0; i < 4; i++) $('d' + i).classList.toggle('on', d >= 0 && [(i * 2 + 7) % 8, i * 2, i * 2 + 1].includes(d));
+  for (const b of [1, 2, 4, 8, 16, 32]) $('b' + b).classList.toggle('on', !!(s.b & b));
+  for (const [el, cx, a, c] of [['sl', 352, hidup.size && [...zona.values()].includes('sl') ? s.x : 0, [...zona.values()].includes('sl') ? s.y : 0], ['sr', 648, s.cx, s.cy]]) {
+    $(el).setAttribute('cx', cx + a * 34); $(el).setAttribute('cy', 352 + c * 34); $(el).classList.toggle('on', !!(a || c)); $('t' + el).setAttribute('x', cx + a * 34); $('t' + el).setAttribute('y', 352 + c * 34);
+  }
+}
+for (const n of ['touchstart', 'touchmove', 'touchend', 'touchcancel']) document.addEventListener(n, (e) => { if (e.target.closest?.('#pesan, #isian')) return; baca(e); }, { passive: false });
+document.addEventListener('contextmenu', (e) => e.preventDefault());
+document.addEventListener('gesturestart', (e) => e.preventDefault());
+const lepas = () => { zona.clear(); kini = { x: 0, y: 0, cx: 0, cy: 0, b: 0 }; kirimKini(); };
+addEventListener('blur', lepas);
+
+let ws, tunggu = 0;
+function kirimKini() {
+  if (ws?.readyState !== 1) return;
+  const r = (v) => Math.round(v * 100) / 100;
+  const m = JSON.stringify({ x: r(kini.x), y: r(kini.y), cx: r(kini.cx), cy: r(kini.cy), b: kini.b });
+  kotor = false;
+  if (m === terkirim) return;
+  terkirim = m; ws.send(m);
+}
+(function putaran() { if (kotor) kirimKini(); requestAnimationFrame(putaran); })();
+const status = (t, ok) => { $('info').textContent = t; $('lampu').setAttribute('fill', ok ? '#4ade80' : '#e5484d'); };
+const pesan = (t) => { $('pesanTeks').textContent = t; $('pesan').classList.add('buka'); };
+function sambung() {
+  clearTimeout(tunggu);
+  if (!/^[a-z0-9]{10}$/.test(ruang)) { $('pesanAksi').hidden = true; return pesan('Buka stik ini dengan memindai QR di layar game.'); }
+  $('pesan').classList.remove('buka');
+  const w = ws = new Sambungan('pad', ruang);
+  w.onopen = () => { terkirim = ''; status('Tersambung', true); kirimKini(); };
+  w.onmessage = (e) => { const m = JSON.parse(e.data); if (m.info) status(m.info, true); if ('menu' in m) { const b = !!m.menu; if (b !== $('isian').classList.contains('buka')) { $('isian').classList.toggle('buka', b); lepas(); if (!b) $('nama').blur(); } if (document.activeElement !== $('nama')) $('nama').value = m.nama || ''; } if (m.getar) navigator.vibrate?.(m.getar); if (m.layar === 0) status('Layar game tertutup', false); };
+  w.onclose = (e) => {
+    if (w !== ws) return;
+    if (e.code === 4001) return pesan('Stik ini diganti HP lain.');
+    status(e.code === 4004 ? 'Layar game tertutup' : 'Menyambung lagi…', false);
+    tunggu = setTimeout(sambung, 900);
+  };
+}
+const kirimNama = (mulai) => { if (ws?.readyState === 1) ws.send(JSON.stringify({ nama: $('nama').value, mulai })); };
+$('nama').addEventListener('input', () => kirimNama(0));
+$('isian').addEventListener('submit', (e) => { e.preventDefault(); if (!$('nama').value.trim()) return $('nama').focus(); kirimNama(1); });
+$('pesanAksi').onclick = sambung;
+document.addEventListener('visibilitychange', () => { if (document.hidden) lepas(); else if (ws?.readyState > 2 && !$('pesan').classList.contains('buka')) sambung(); });
+sambung();
+</script>
+</body>
+</html>

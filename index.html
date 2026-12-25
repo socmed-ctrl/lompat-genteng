@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://socmed-ctrl.github.io/lompat-genteng/">
 <meta property="og:image" content="https://socmed-ctrl.github.io/lompat-genteng/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<style>.kartu dl { display: grid; grid-template-columns: auto 1fr; gap: .45em .9em; margin-top: .7em; text-align: left; font-size: calc(2.1*var(--u)); line-height: 1.2; } .kartu dt { font-weight: 800; } .kartu dd { margin: 0; }</style>
+<style>.kartu dl { display: grid; grid-template-columns: auto 1fr; gap: .45em .9em; margin-top: .7em; text-align: left; font-size: calc(2.1*var(--u)); line-height: 1.2; } .kartu dt { font-weight: 800; } .kartu dd { margin: 0; } .kartu .atau { display: none; } .kartu img { max-width: calc(23*var(--u)); margin: 0 auto; } #kartu:not(.hp) > :not(.kb), #kartu.hp > .kb { display: none; } #kartu.hp:not(.ok) .atau { display: block; margin-top: .7em; opacity: .75; }</style>
 <style>
 body.muat::after{content:"Menyiapkan kampung";position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:#1d2733;color:#fff;font:700 34px "Fira Sans Condensed",sans-serif}
   @font-face { font-family: "Fira Sans Condensed"; font-weight: 500; src: url(./font/fira-sans-condensed-latin-500-normal.woff2) format("woff2"); }
@@ -57,7 +57,7 @@ body.muat::after{content:"Menyiapkan kampung";position:fixed;inset:0;z-index:99;
 </head>
 <body>
 <div id="unduh" role="status" style="position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#123a9e;color:#ffd21f;font:800 28px/1.4 'Fira Sans Condensed',sans-serif;text-align:center"><div>Lompat Genteng<br><span id="unduhN" style="color:#fff;font-size:20px">Mengunduh game 0%</span></div></div>
-<script>(() => { let n = 0; const o = new PerformanceObserver((l) => { for (const e of l.getEntries()) n += e.encodedBodySize || 0; const p = Math.min(99, Math.round(n / 8866183 * 100)), q = document.getElementById('unduhN'); if (q) q.textContent = p > 97 ? 'Menyiapkan level' : 'Mengunduh game ' + p + '%'; else o.disconnect(); }); o.observe({ type: 'resource', buffered: true }); })();</script>
+<script>(() => { let n = 0; const o = new PerformanceObserver((l) => { for (const e of l.getEntries()) n += e.encodedBodySize || 0; const p = Math.min(99, Math.round(n / 8944474 * 100)), q = document.getElementById('unduhN'); if (q) q.textContent = p > 97 ? 'Menyiapkan level' : 'Mengunduh game ' + p + '%'; else o.disconnect(); }); o.observe({ type: 'resource', buffered: true }); })();</script>
 
 <canvas id="c"></canvas>
 <div id="hud">
@@ -75,12 +75,17 @@ body.muat::after{content:"Menyiapkan kampung";position:fixed;inset:0;z-index:99;
     <p id="grafis" hidden>Browser memakai kartu grafis hemat daya, jadi gambar bisa lambat. Paling lancar di PC dengan kartu grafis terpisah.</p>
   </div>
   <div class="kartu" id="kartu">
-    <strong>Main pakai keyboard</strong><span>Butuh laptop atau PC</span>
-    <dl><dt>W A S D</dt><dd>gerak</dd><dt>Spasi</dt><dd>loncat</dd><dt>Shift</dt><dd>selip</dd><dt>E</dt><dd>terjang</dd><dt>R</dt><dd>titik simpan</dd><dt>P</dt><dd>jeda</dd></dl>
+    <img id="qr" alt="QR untuk membuka stik di HP">
+    <svg viewBox="0 0 1000 480" aria-hidden="true"><path fill="#151833" d="M190 8C290-4 350 40 500 40S710-4 810 8c120 14 155 122 175 254 19 128 0 208-80 208-70 0-120-90-170-150H265C215 380 165 470 95 470 15 470-4 390 15 262 35 130 70 22 190 8Z"/><g fill="#ffc85c"><path d="M165 90h50v55h55v50h-55v55h-50v-55h-55v-50h55z"/><circle cx="810" cy="100" r="34"/><circle cx="740" cy="170" r="34"/><circle cx="880" cy="170" r="34"/><circle cx="810" cy="240" r="34"/></g></svg>
+    <strong id="hpStatus">Menyiapkan…</strong><span id="hpInfo"></span><span class="atau">Atau keyboard: W A S D gerak, Spasi loncat, Shift selip, E terjang</span>
+    <div class="kb"><strong>Main pakai keyboard</strong><span>Butuh laptop atau PC</span>
+    <dl><dt>W A S D</dt><dd>gerak</dd><dt>Spasi</dt><dd>loncat</dd><dt>Shift</dt><dd>selip</dd><dt>E</dt><dd>terjang</dd><dt>R</dt><dd>titik simpan</dd><dt>P</dt><dd>jeda</dd></dl></div>
   </div>
 </div>
 <div class="layar" id="panel"><div><h2 id="pJudul"></h2><p id="pTeks"></p><p class="aksi" id="pAksi"></p></div></div>
 <div id="suara">Klik layar sekali untuk menyalakan suara</div>
+<script src="./qr.js"></script>
+<script src="./sambungan.js"></script>
 <script type="module" src="./game.js"></script>
 </body>
 </html>
