@@ -1,4 +1,4 @@
-// Penghitung pemain DST Studio. Yang dikirim hanya: nama game, level tertinggi, tamat atau tidak, lama main, dan jenis perangkat (HP, PC, stik HP).
+// Penghitung pemain DST Studio. Yang dikirim hanya: nama game, level tertinggi, tamat atau tidak, lama main, jenis perangkat (HP, PC, stik HP), dan jumlah klik tautan sponsor atau beli.
 // Tidak mengirim nama pemain, lokasi, atau pengenal perangkat. Kode sesi acak dan hilang saat halaman ditutup. Sumber: hitung-game/hitung.js
 (() => {
   window.hitung = () => {};
@@ -10,7 +10,7 @@
   const tulis = (o) => { try { localStorage.setItem(KUNCI, JSON.stringify(o)); } catch { /* penyimpanan dimatikan */ } };
   const lokal = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   const awal = baca(), kenal = awal.kenal || {}, hari = new Date().toLocaleDateString('sv-SE');
-  const r = { s: acak(12), g: game, n: 0, u: 0, b: kenal[game] ? 0 : 1, h: kenal[game] === hari ? 0 : 1, m: 0, l: 0, t: 0, d: 0, k: 0, p: matchMedia('(pointer: coarse)').matches ? 1 : 0 };
+  const r = { s: acak(12), g: game, n: 0, u: 0, b: kenal[game] ? 0 : 1, h: kenal[game] === hari ? 0 : 1, m: 0, l: 0, t: 0, d: 0, k: 0, c: 0, p: matchMedia('(pointer: coarse)').matches ? 1 : 0 };
   const mulai0 = Date.now(); let tunggu = (awal.tunggu || []).slice(-9), jalan = false, ubah = true, gerak = Date.now(), gagal = 0;
   tulis({ kenal: { ...kenal, [game]: hari }, tunggu });
   const simpan = () => tulis({ ...baca(), tunggu: [...tunggu.filter((x) => x.s !== r.s), r].slice(-10) });
@@ -29,7 +29,7 @@
   }
   let jadwal = 0, pad = ''; const segera = () => { clearTimeout(jadwal); jadwal = setTimeout(kirim, 1500); };
   window.hitung = (apa, n) => {
-    if (apa === 'level') { if (!r.m) r.m = 1; r.l = Math.max(r.l, Math.min(999, n | 0)); } else if (apa === 'tamat') r.t = 1;
+    if (apa === 'level') { if (!r.m) r.m = 1; r.l = Math.max(r.l, Math.min(999, n | 0)); } else if (apa === 'tamat') r.t = 1; else if (apa === 'klik') r.c = Math.min(99, r.c + 1);
     else if (apa === 'gerak') { if (n !== pad) { pad = n; gerak = Date.now(); if (!r.k && r.m) { r.k = 1; ubah = true; } } return; } else return;
     gerak = Date.now(); ubah = true; segera();
   };

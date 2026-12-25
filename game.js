@@ -80,6 +80,7 @@ function selesai() {
   suara.bunyi('finis'); getar([60, 60, 60, 60, 160]);
   total.t += t; total.sandal += uang; total.dari += D.koin.length;
   if (level === LEVEL.length - 1) return mulaiAdegan();
+  if (window.EDISI && level + 1 >= EDISI.batas) { panel('Demo selesai', `${EDISI.batas} level pertama tuntas dalam ${fw(total.t)}.\nVersi lengkap punya ${LEVEL.length} level. Harganya ${EDISI.harga}.`, 'LONCAT kembali ke menu'); ganti('selesai'); document.body.classList.add('habis'); return; }
   panel(`Level ${level + 1} selesai`, `Waktu ${fw(t)}${baru ? ', rekor baru' : `, rekor ${fw(l.t)}`}\n${uang} dari ${D.koin.length} pasang sandal`, `LONCAT lanjut ke level ${level + 2}, ${LEVEL[level + 1].nama}`); ganti('selesai');
 }
 // Mulai permainan baru dari menu: nama wajib diisi.
@@ -132,6 +133,7 @@ function tekanMenu(I) {
   if (state === 'menu') { if (k & 33) baru(); }
   else if (state === 'jeda') { if (k & 33) ganti('main'); else if (k & 16) keMenu(); }
   else if (state === 'gagal') { if (k & 33) mulai(); else if (k & 16) keMenu(); }
+  else if (state === 'selesai' && window.EDISI && level + 1 >= EDISI.batas) { if (k & 33) { document.body.classList.remove('habis'); keMenu(); } }
   else if (state === 'selesai' && k & 33) { muat(level + 1); mulai(); }
   else if (state === 'tamat' && k & 33) keMenu();
 }
