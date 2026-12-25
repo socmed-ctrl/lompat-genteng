@@ -67,13 +67,13 @@ function hud() {
 let ucapT; function ucap(t) { $('ucap').textContent = `“${t}”`; $('ucap').classList.add('ada'); clearTimeout(ucapT); ucapT = setTimeout(() => $('ucap').classList.remove('ada'), 1800); }
 let kabarT; function kabar(a, b = '', ms = 1700) { $('kabar').textContent = a; if (b) { const s = document.createElement('small'); s.textContent = b; $('kabar').append(s); } $('kabar').classList.add('ada'); clearTimeout(kabarT); kabarT = setTimeout(() => $('kabar').classList.remove('ada'), ms); }
 function ganti(s) {
-  state = s; tunda = 0.35;
+  state = s; if (s === 'tamat') window.hitung?.('tamat'); tunda = 0.35;
   document.body.classList.toggle('main', s !== 'menu'); $('menu').classList.toggle('buka', s === 'menu'); $('panel').classList.toggle('buka', ['jeda', 'gagal', 'selesai', 'tamat'].includes(s));
   suara.main(s === 'main', level); document.body.classList.toggle('adegan', s === 'adegan' || s === 'tamat');
   kirim({ info: { menu: 'LONCAT untuk mulai', adegan: 'Sampai di masjid', tamat: 'LONCAT ke menu', main: LEVEL[level].nama, jeda: 'LONCAT untuk lanjut', gagal: 'LONCAT untuk ulang', selesai: 'LONCAT untuk lanjut' }[s], menu: s === 'menu' ? 1 : 0, nama });
 }
 function panel(j, x, a) { $('pJudul').textContent = j; $('pTeks').textContent = x; $('pAksi').textContent = a; }
-function mulai() { suara.mulai(); ulangLevel(); ganti('main'); kabar(`Level ${level + 1}`, LEVEL[level].nama + (level ? '' : '. Atap merah rapuh, jangan berhenti di atasnya'), 3000); }
+function mulai() { window.hitung?.('level', level + 1); suara.mulai(); ulangLevel(); ganti('main'); kabar(`Level ${level + 1}`, LEVEL[level].nama + (level ? '' : '. Atap merah rapuh, jangan berhenti di atasnya'), 3000); }
 function jeda(sebab = '') { if (state !== 'main') return; panel('Jeda', sebab, 'LONCAT lanjut, ULANG kembali ke menu'); ganti('jeda'); }
 function selesai() {
   const l = rekor(level), baru = !l || t < l.t; localStorage.setItem('genteng10-' + level, JSON.stringify({ t: baru ? t : l.t }));
@@ -235,7 +235,7 @@ function sambung() {
   document.getElementById('unduh')?.remove(); ws = window.stikHp = new Sambungan('game', ruang); ws.onrelay = (ada) => $('kartu').classList.toggle('hp', ada || adaHp);
   ws.onopen = () => { $('qr').src = gambarQr(new URL('stik.html?r=' + ruang, location.href).href.replace(/\?uji$/, '')); tulisHp(); };
   ws.onmessage = (e) => {
-    const m = JSON.parse(e.data);
+    window.hitung?.('gerak', e.data); const m = JSON.parse(e.data);
     if ('nama' in m) { if (state === 'menu') { isiNama(m.nama, true); if (m.mulai) baru(); } return; }
     if ('pad' in m) { const dulu = adaHp; adaHp = !!m.pad; Object.assign(pad, { x: 0, y: 0, cx: 0, cy: 0, b: 0 }); tulisHp(); if (dulu && !adaHp) jeda('Stik HP terputus. Buka lagi halamannya di HP.'); if (adaHp && !dulu) { suara.bunyi('titik'); kirim({ info: state === 'menu' ? 'LONCAT untuk mulai' : 'Tersambung', menu: state === 'menu' ? 1 : 0, nama }); } }
     else for (const k of ['x', 'y', 'cx', 'cy']) pad[k] = Math.max(-1, Math.min(1, +m[k] || 0));
