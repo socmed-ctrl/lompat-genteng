@@ -57,7 +57,7 @@ body.muat::after{content:"Menyiapkan kampung";position:fixed;inset:0;z-index:99;
 </head>
 <body>
 <div id="unduh" role="status" style="position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#123a9e;color:#ffd21f;font:800 28px/1.4 'Fira Sans Condensed',sans-serif;text-align:center"><div>Lompat Genteng<br><span id="unduhN" style="color:#fff;font-size:20px">Mengunduh game 0%</span></div></div>
-<script>(() => { let n = 0; const o = new PerformanceObserver((l) => { for (const e of l.getEntries()) n += e.encodedBodySize || 0; const p = Math.min(99, Math.round(n / 8944474 * 100)), q = document.getElementById('unduhN'); if (q) q.textContent = p > 97 ? 'Menyiapkan level' : 'Mengunduh game ' + p + '%'; else o.disconnect(); }); o.observe({ type: 'resource', buffered: true }); })();</script>
+<script>(() => { let n = 0; const o = new PerformanceObserver((l) => { for (const e of l.getEntries()) n += e.encodedBodySize || 0; const p = Math.min(99, Math.round(n / 8944592 * 100)), q = document.getElementById('unduhN'); if (q) q.textContent = p > 97 ? 'Menyiapkan level' : 'Mengunduh game ' + p + '%'; else o.disconnect(); }); o.observe({ type: 'resource', buffered: true }); })();</script>
 
 <canvas id="c"></canvas>
 <div id="hud">
