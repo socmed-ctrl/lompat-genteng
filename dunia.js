@@ -137,6 +137,22 @@ export function buatDunia(L) {
     for (const j of [2.2, 3.4, 4.8, 6.4, 8]) for (const k of [a, -a]) for (const o of [0, -2.5, 2.5, -5, 5]) { const x = s.x + k * (s.w + j), z = s.z + o; if (padat.every((e) => Math.abs(e.x - x) > e.w + 0.75 || Math.abs(e.z - z) > e.d + 0.75) && pohon.every((e) => Math.hypot(e.x - x, e.z - z) > 1.6)) return rintangan.emak.push({ i: s.i, x, z }); }
     return 0;
   });
-  return { L, rintangan, celah, jalur, isi, halangan, jemuran, koin, pohon, masjid, dekat, batas: { bx, bz } };
+  // Spanduk merek: hiasan tanpa tabrakan. Yang melintang ada di ujung atap awal dan titik simpan, yang lain berdiri di samping rute.
+  const spanduk = [], alas = (x, z) => dekat(x, z).reduce((t, s) => Math.abs(x - s.x) < s.w && Math.abs(z - s.z) < s.d ? Math.max(t, puncak(s, x, z)) : t, 0);
+  for (const s of jalur) if (!s.i || s.titik) {
+    const e = jalur[s.i + 1].arah, m = e[1] ? s.w : s.d, u = (e[1] ? s.d : s.w) - 0.2, w = Math.min(5.2, m * 2 - 0.5), x = s.x + e[0] * u, z = s.z + e[1] * u, h = w / 4, a = w / 2 + 0.14;
+    spanduk.push({ i: s.i, lintang: true, x, z, w, h, y: s.h + s.naik + 3.6 + h / 2, yaw: Math.atan2(-e[0], -e[1]), alas: e[1] ? [alas(x - a, z), alas(x + a, z)] : e[0] < 0 ? [alas(x, z + a), alas(x, z - a)] : [alas(x, z - a), alas(x, z + a)].reverse() });
+  }
+  let akhirPapan = -9;
+  for (const s of jalur) {
+    if (s.i < 2 || s.i > L.n - 2 || s.i - akhirPapan < 4 || kecil(s) || !s.arah[1] || rintangan.emak.some((e) => Math.abs(e.i - s.i) < 2) && s.i - akhirPapan < 7) continue;
+    const w = 3.6, h = w / 2, n = jalur[s.i + 1];
+    for (const k of n.x > s.x ? [-1, 1] : [1, -1]) {
+      const x = s.x + k * (s.w + 0.7 + w / 2), z = s.z - s.d * 0.3, q = { x, z, w: w / 2 + 0.3, d: 0.5 };
+      if (jalur.some((o) => o !== s && potong(o, q, 0.9)) || celah.some((o) => potong(o, q, 0.2)) || halangan.some((o) => potong(o, q, 0.2)) || rintangan.emak.some((e) => Math.abs(e.x - x) < 3 && Math.abs(e.z - z) < 4)) continue;
+      spanduk.push({ i: s.i, x, z, w, h, y: s.h + 1.1 + h / 2, yaw: -k * 0.3, alas: [0, 0] }); akhirPapan = s.i; break;
+    }
+  }
+  return { L, spanduk, rintangan, celah, jalur, isi, halangan, jemuran, koin, pohon, masjid, dekat, batas: { bx, bz } };
 }
 export const tinggiDi = (D, x, z) => { let t = 0; for (const s of D.dekat(x, z)) if (!s.hilang && Math.abs(x - s.x) < s.w && Math.abs(z - s.z) < s.d) t = Math.max(t, puncak(s, x, z)); return t; };

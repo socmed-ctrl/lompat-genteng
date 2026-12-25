@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,">
 <title>Lompat Genteng</title>
-<meta name="description" content="Parkour di atap kampung. Demo 3 level gratis, langsung di browser.">
+<meta name="description" content="Parkour di atap kampung, 10 level. Gratis, langsung di browser.">
 <meta property="og:title" content="Lompat Genteng">
-<meta property="og:description" content="Parkour di atap kampung. Demo 3 level gratis, langsung di browser.">
+<meta property="og:description" content="Parkour di atap kampung, 10 level. Gratis, langsung di browser.">
 <meta property="og:url" content="https://socmed-ctrl.github.io/lompat-genteng/">
 <meta property="og:image" content="https://socmed-ctrl.github.io/lompat-genteng/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -55,11 +55,10 @@ body.muat::after{content:"Menyiapkan kampung";position:fixed;inset:0;z-index:99;
 </style>
 <script type="importmap">{ "imports": { "three": "./three/build/three.module.min.js", "three/addons/": "./three/examples/jsm/" } }</script>
 <style>#sponsor { position: fixed; z-index: 30; left: 50%; transform: translateX(-50%); bottom: calc(2*var(--u)); display: none; align-items: center; gap: calc(1.2*var(--u)); max-width: calc(46*var(--u)); padding: calc(1*var(--u)) calc(1.6*var(--u)); border-radius: calc(1.2*var(--u)); background: #fff; color: #151833; text-decoration: none; font-size: calc(1.7*var(--u)); line-height: 1.25; } #sponsor b { display: block; font-weight: 800; font-size: calc(2*var(--u)); } #sponsor img { height: calc(6*var(--u)); } #sponsor:focus-visible { outline: calc(.4*var(--u)) solid var(--emas); } #menu.buka ~ #sponsor, body:not(.adegan) #panel.buka ~ #sponsor { display: flex; }</style>
-<style>#beli { position: fixed; z-index: 31; left: 50%; transform: translateX(-50%); bottom: calc(2*var(--u)); display: none; padding: calc(1*var(--u)) calc(1.8*var(--u)); border-radius: calc(1.2*var(--u)); background: var(--emas); color: #151833; text-decoration: none; text-align: center; font-size: calc(1.7*var(--u)); line-height: 1.25; } #beli b { display: block; font-weight: 800; font-size: calc(2.2*var(--u)); } #beli:focus-visible { outline: calc(.4*var(--u)) solid #fff; } #menu.buka ~ #beli, .habis #beli { display: block; } #menu.buka ~ #sponsor, .habis #panel.buka ~ #sponsor { display: none !important; }</style>
 </head>
 <body>
 <div id="unduh" role="status" style="position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#123a9e;color:#ffd21f;font:800 28px/1.4 'Fira Sans Condensed',sans-serif;text-align:center"><div>Lompat Genteng<br><span id="unduhN" style="color:#fff;font-size:20px">Mengunduh game 0%</span></div></div>
-<script>(() => { let n = 0; const o = new PerformanceObserver((l) => { for (const e of l.getEntries()) n += e.encodedBodySize || 0; const p = Math.min(99, Math.round(n / 8949324 * 100)), q = document.getElementById('unduhN'); if (q) q.textContent = p > 97 ? 'Menyiapkan level' : 'Mengunduh game ' + p + '%'; else o.disconnect(); }); o.observe({ type: 'resource', buffered: true }); })();</script>
+<script>(() => { let n = 0; const o = new PerformanceObserver((l) => { for (const e of l.getEntries()) n += e.encodedBodySize || 0; const p = Math.min(99, Math.round(n / 8953992 * 100)), q = document.getElementById('unduhN'); if (q) q.textContent = p > 97 ? 'Menyiapkan level' : 'Mengunduh game ' + p + '%'; else o.disconnect(); }); o.observe({ type: 'resource', buffered: true }); })();</script>
 
 <canvas id="c"></canvas>
 <div id="hud">
@@ -86,8 +85,6 @@ body.muat::after{content:"Menyiapkan kampung";position:fixed;inset:0;z-index:99;
 </div>
 <div class="layar" id="panel"><div><h2 id="pJudul"></h2><p id="pTeks"></p><p class="aksi" id="pAksi"></p></div></div>
 <div id="suara">Klik layar sekali untuk menyalakan suara</div>
-<a id="beli" href="./beli.html#bayar" target="_blank" rel="noopener" onclick="window.hitung?.('klik')"><b>Beli versi lengkap, Rp 25.000</b>Demo gratis berisi 3 level</a>
-<script>window.EDISI = {"harga": "Rp 25.000", "batas": 3, "beli": "https://socmed-ctrl.github.io/lompat-genteng/beli.html#bayar"};</script>
 <a id="sponsor" href="https://wa.me/6281212157582?text=Halo%20DST%20Studio%2C%20saya%20tertarik%20menjadi%20sponsor%20Lompat%20Genteng." target="_blank" rel="noopener sponsored" onclick="window.hitung?.('klik')"><span><b>Merek Anda bisa tampil di sini</b>Sponsori game ini lewat DST Studio</span></a>
 <script src="./hitung.js" data-game="lompat-genteng"></script>
 <script src="./qr.js"></script>

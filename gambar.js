@@ -7,6 +7,7 @@ import { MEDAN } from './medan.js';
 import { siapSandal } from './sandal.js';
 import { tanam } from './tanaman.js';
 import { RINGAN } from './ringan.js';
+import { pasangSpanduk } from './spanduk.js';
 import { BERSAMA } from './rupa-rintangan.js';
 
 export const SUASANA = {
@@ -293,6 +294,8 @@ export function buatRupa(D) {
   });
   // Bendera titik simpan
   W.bendera = D.jalur.filter((s) => s.titik).map((s) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1.25, 0.8, 8, 1).translate(0.63, 0, 0), new THREE.MeshStandardMaterial({ color: 0xb9bcc6, side: THREE.DoubleSide, roughness: 0.8 })); { const t = tiang(s, D.jalur[s.i + 1]); m.position.set(t.x, t.y + 2.75, t.z); m.scale.x = t.kx; } m.castShadow = true; g.add(m); return { s, m }; });
+
+  pasangSpanduk(g, T, D, S, SILINDER);
 
   // Garis akhir: gapura merah putih.
   const f = D.jalur.at(-1), gy = f.h, gz = f.z - 1.5;
