@@ -231,7 +231,7 @@ function tulisHp(server = true) {
   $('kartu').classList.toggle('ok', adaHp); 
   $('ajakan').textContent = 'Siapa namamu?';
 }
-function sambung() {} // versi publik: tanpa stik HP
+function sambung() { document.getElementById('unduh')?.remove(); } // versi publik: tanpa stik HP
 
 muat(0); ganti('menu'); tulisHp(); sambung();
 lihat.set(0, 6, -10); camera.position.set(9, 12.2, 14);
